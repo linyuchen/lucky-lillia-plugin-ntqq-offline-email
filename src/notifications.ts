@@ -95,7 +95,7 @@ export class EmailNotificationService extends Service {
   private async sendOfflineNotification(reason: string | undefined, generation: number) {
     const config = this.configManager.getConfig()
 
-    if (!config.enabled) {
+    if (!config.enabled || config.ntqqOffline === false) {
       this.ctx.logger.debug('[EmailNotification] Email notifications are disabled')
       return
     }

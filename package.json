@@ -1,8 +1,8 @@
 {
   "name": "@luckylillia-dev/plugin-ntqq-offline-email",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "type": "module",
-  "description": "NTQQ 掉线时通过 SMTP 发送邮件通知",
+  "description": "监控 NTQQ 账号掉线及 OneBot 11、Milky 连接断开，通过 SMTP 发送邮件通知",
   "main": "./lib/index.js",
   "types": "./lib/types/index.d.ts",
   "exports": {
@@ -82,23 +82,25 @@
     "registry": "https://registry.npmjs.org"
   },
   "llbot": {
-    "title": "NTQQ掉线邮件通知",
-    "description": "监控 NTQQ 账号掉线、会话失效和持续断网，通过 SMTP 发邮件提醒。支持登录前测试邮件。",
+    "title": "邮件通知",
+    "description": "监控 NTQQ 账号掉线，以及 OneBot 11、Milky 连接断开，通过 SMTP 发邮件提醒。支持登录前测试邮件。",
     "category": "tool",
     "icon": "mail",
-    "dependencies": {
-      "@luckylillia-dev/plugin-nt-protocol": "^1.0.1"
-    },
     "service": {
       "implements": [
         "emailNotification"
       ],
       "optional": [
         "qqProtocol",
+        "onebot",
+        "milky",
         "webuiServer"
       ],
       "labels": {
-        "qqProtocol": "NTQQ 协议"
+        "qqProtocol": "NTQQ 协议",
+        "onebot": "OneBot 11",
+        "milky": "Milky",
+        "emailNotification": "邮件通知"
       }
     },
     "webui": "./lib/client/index.js"

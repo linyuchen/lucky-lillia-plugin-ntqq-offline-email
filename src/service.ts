@@ -21,6 +21,24 @@ export interface BotInfo {
   timestamp: Date
 }
 
+export interface EmailNotice {
+  subject: string
+  lead: string
+  rows: [string, string][]
+  note?: string
+  footer?: string
+}
+
+export interface AdapterDisconnectInfo {
+  protocol: 'OneBot 11' | 'Milky'
+  transport: string
+  name?: string
+  target: string
+  account?: { uin: string; nick?: string }
+  reason?: string
+  timestamp: Date
+}
+
 export class EmailService {
   private configManager: EmailConfigManager
   private logger?: { info: (msg: string, ...args: unknown[]) => void; error: (msg: string, ...args: unknown[]) => void }
@@ -87,6 +105,18 @@ export class EmailService {
     return this.sendEmail(options)
   }
 
+  async sendAdapterDisconnectNotification(info: AdapterDisconnectInfo): Promise<SendResult> {
+    const options = formatAdapterDisconnectEmail(info)
+    return this.sendEmail(options)
+  }
+
+  async sendNotice(notice: EmailNotice): Promise<SendResult> {
+    return this.sendEmail({
+      subject: notice.subject,
+      ...renderEmail(notice.lead, notice.rows, notice.note, notice.footer ?? '幸运莉莉娅 · 邮件通知'),
+    })
+  }
+
   private createTransporter(): Transporter {
     const config = this.configManager.getConfig()
 
@@ -150,11 +180,16 @@ const THEME = {
 }
 
 // A white card on the WebUI wash with the accent gradient across its top; inline styles only.
-function renderEmail(lead: string, rows: [string, string][], note?: string): Pick<EmailOptions, 'html' | 'text'> {
+function renderEmail(
+  lead: string,
+  rows: [string, string][],
+  note?: string,
+  footer = '幸运莉莉娅 · NTQQ掉线邮件通知',
+): Pick<EmailOptions, 'html' | 'text'> {
   const t = THEME
   const cell = 'padding:3px 0;vertical-align:top'
   const table = rows.map(([label, value]) =>
-    `<tr><td style="${cell};padding-right:20px;color:${t.muted};white-space:nowrap">${label}</td><td style="${cell}">${escapeHtml(value)}</td></tr>`,
+    `<tr><td style="${cell};padding-right:20px;color:${t.muted};white-space:nowrap">${escapeHtml(label)}</td><td style="${cell}">${escapeHtml(value)}</td></tr>`,
   ).join('')
   const html = `<!DOCTYPE html>
 <html>
@@ -168,7 +203,7 @@ function renderEmail(lead: string, rows: [string, string][], note?: string): Pic
 <p style="margin:0 0 14px;font-size:16px;font-weight:600;color:${t.accentStrong}">${escapeHtml(lead)}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;margin:0 0 ${note ? 14 : 20}px">${table}</table>
 ${note ? `<p style="margin:0 0 20px">${escapeHtml(note)}</p>\n` : ''}</div>
-<div style="padding:12px 28px 18px;border-top:1px solid ${t.hairline};color:${t.hint};font-size:12px">幸运莉莉娅 · NTQQ掉线邮件通知</div>
+<div style="padding:12px 28px 18px;border-top:1px solid ${t.hairline};color:${t.hint};font-size:12px">${escapeHtml(footer)}</div>
 </div>
 </td></tr>
 </table>
@@ -182,7 +217,7 @@ ${note ? `<p style="margin:0 0 20px">${escapeHtml(note)}</p>\n` : ''}</div>
     ...note ? ['', note] : [],
     '',
     '-- ',
-    '幸运莉莉娅 · NTQQ掉线邮件通知',
+    footer,
   ].join('\n')
   return { html, text }
 }
@@ -198,6 +233,27 @@ export function formatOfflineEmail(botInfo: BotInfo, reason?: string): EmailOpti
         ['原因', reason?.trim() || 'QQ 没有给出原因'],
       ],
     ),
+  }
+}
+
+export function formatAdapterDisconnectEmail(info: AdapterDisconnectInfo): EmailOptions {
+  const lead = info.name
+    ? `${info.protocol} 连接「${info.name}」（${info.transport}）已断开。`
+    : `${info.protocol} ${info.transport}连接已断开。`
+  const rows: [string, string][] = []
+  if (info.account?.uin) {
+    const account = info.account.nick ? `${info.account.nick}（${info.account.uin}）` : info.account.uin
+    rows.push(['账号', account])
+  }
+  rows.push(
+    ['协议', info.name ? `${info.protocol} · ${info.transport}（${info.name}）` : `${info.protocol} · ${info.transport}`],
+    ['地址', info.target],
+    ['时间', formatTime(info.timestamp)],
+    ['原因', info.reason?.trim() || '连接断开且超时未恢复'],
+  )
+  return {
+    subject: `幸运莉莉娅 · ${info.protocol} 断连通知`,
+    ...renderEmail(lead, rows, undefined, '幸运莉莉娅 · 邮件通知'),
   }
 }
 

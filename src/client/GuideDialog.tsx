@@ -23,15 +23,15 @@ export const GuideDialog: React.FC<{ onClose(): void }> = ({ onClose }) => {
   }, [onClose])
 
   return createPortal(
-    <div className="fixed inset-0 scrim flex items-center justify-center p-4" style={{ zIndex: 9000 }} onClick={onClose}>
+    <div data-plugin-ui="@luckylillia-dev/plugin-ntqq-offline-email" className="fixed inset-0 scrim flex items-center justify-center p-3 sm:p-4" style={{ zIndex: 9000 }} onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label="设置向导"
-        className="glass glass-thick r-window glass-pop w-full max-w-lg max-h-[85vh] flex flex-col"
+        className="glass glass-thick r-window glass-pop w-full max-w-lg max-h-[85dvh] flex flex-col overflow-hidden"
         onClick={event => event.stopPropagation()}
       >
-        <div className="flex shrink-0 items-center gap-3 p-5 hairline-b">
+        <div className="flex shrink-0 items-center gap-3 p-4 sm:p-5 hairline-b">
           <div className="w-10 h-10 shrink-0 rounded-xl gradient-primary-br flex items-center justify-center">
             <BookOpen size={20} className="text-white" />
           </div>
@@ -39,27 +39,27 @@ export const GuideDialog: React.FC<{ onClose(): void }> = ({ onClose }) => {
             <h3 className="text-lg font-semibold text-theme">设置向导</h3>
             <p className="text-xs text-theme-hint mt-0.5">以 QQ 邮箱为例</p>
           </div>
-          <button type="button" title="关闭" aria-label="关闭" onClick={onClose} className="p-2 -m-2 text-theme-hint hover:text-theme transition-colors">
+          <button type="button" title="关闭" aria-label="关闭" onClick={onClose} className="shrink-0 p-2 -m-2 text-theme-hint hover:text-theme transition-colors">
             <X size={20} />
           </button>
         </div>
-        <div className="overflow-y-auto p-5">
-          <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-3 text-sm">
+        <div className="overflow-y-auto p-4 sm:p-5 min-h-0">
+          <dl className="grid grid-cols-1 sm:grid-cols-[auto_1fr] sm:gap-x-5 gap-y-3 text-sm">
             {ROWS.map(row => (
-              <React.Fragment key={row.label}>
-                <dt className="text-theme-secondary whitespace-nowrap">{row.label}</dt>
-                <dd className="m-0 min-w-0 text-theme">
-                  {row.value && <code className="font-mono text-[13px] px-1.5 py-0.5 rounded-md bg-black/5 dark:bg-white/10 select-all">{row.value}</code>}
+              <div key={row.label} className="flex flex-col sm:contents gap-1 min-w-0">
+                <dt className="text-theme-secondary font-medium sm:font-normal whitespace-nowrap">{row.label}</dt>
+                <dd className="m-0 min-w-0 text-theme break-words [overflow-wrap:anywhere]">
+                  {row.value && <code className="font-mono text-[13px] px-1.5 py-0.5 rounded-md bg-black/5 dark:bg-white/10 select-all break-all">{row.value}</code>}
                   {row.value && row.note && <span className="text-theme-secondary">，</span>}
                   {row.note && <span className="text-theme-secondary">{row.note}</span>}
                 </dd>
-              </React.Fragment>
+              </div>
             ))}
           </dl>
-          <p className="mt-5 mb-0 text-sm text-theme-secondary">填好后点「发送测试邮件」，收到了就说明设置对了。</p>
+          <p className="mt-5 mb-0 text-sm text-theme-secondary break-words">填好后点「发送测试邮件」，收到了就说明设置对了。</p>
         </div>
         <div className="flex shrink-0 justify-end p-4 hairline-t">
-          <button type="button" onClick={onClose} className="btn-primary">知道了</button>
+          <button type="button" onClick={onClose} className="btn-primary whitespace-nowrap shrink-0">知道了</button>
         </div>
       </div>
     </div>,

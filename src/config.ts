@@ -13,6 +13,10 @@ export interface EmailConfig {
   }
   from: string
   to: string
+  ntqqOffline: boolean
+  onebotDisconnect: boolean
+  milkyDisconnect: boolean
+  disconnectDelay: number
 }
 
 /** What @luckylillia-dev/plugin-ntqq-offline-email stores: its entry switch says whether notifications are on. */
@@ -41,6 +45,10 @@ export const DEFAULT_EMAIL_CONFIG: EmailConfig = {
   },
   from: '',
   to: '',
+  ntqqOffline: true,
+  onebotDisconnect: false,
+  milkyDisconnect: false,
+  disconnectDelay: 30,
 }
 
 // Defaults mirror DEFAULT_EMAIL_CONFIG (a test pins them); the descriptions are the settings page's labels
@@ -59,6 +67,10 @@ export const EmailSchema: Schema<EmailSettings> = Schema.object({
   }),
   from: Schema.string().default('').description('发件人邮箱'),
   to: Schema.string().default('').description('收件人邮箱'),
+  ntqqOffline: Schema.boolean().default(true).description('NTQQ 账号掉线通知'),
+  onebotDisconnect: Schema.boolean().default(false).description('OneBot 11 连接断开通知（正向/反向 WebSocket、HTTP SSE）'),
+  milkyDisconnect: Schema.boolean().default(false).description('Milky 连接断开通知（WebSocket、SSE）'),
+  disconnectDelay: Schema.natural().min(5).max(3600).default(30).description('协议断连确认延迟（秒）：连接断开后等待多久仍未重连再发邮件'),
 }) as Schema<EmailSettings>
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
