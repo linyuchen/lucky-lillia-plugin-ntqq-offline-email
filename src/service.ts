@@ -202,7 +202,7 @@ function renderEmail(
 <div style="padding:24px 28px 8px">
 <p style="margin:0 0 14px;font-size:16px;font-weight:600;color:${t.accentStrong}">${escapeHtml(lead)}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;margin:0 0 ${note ? 14 : 20}px">${table}</table>
-${note ? `<p style="margin:0 0 20px">${escapeHtml(note)}</p>\n` : ''}</div>
+${note ? `<p style="margin:0 0 20px;white-space:pre-wrap">${escapeHtml(note)}</p>\n` : ''}</div>
 <div style="padding:12px 28px 18px;border-top:1px solid ${t.hairline};color:${t.hint};font-size:12px">${escapeHtml(footer)}</div>
 </div>
 </td></tr>

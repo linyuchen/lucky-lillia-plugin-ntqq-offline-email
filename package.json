@@ -94,13 +94,15 @@
         "qqProtocol",
         "onebot",
         "milky",
-        "webuiServer"
+        "webuiServer",
+        "tools"
       ],
       "labels": {
         "qqProtocol": "NTQQ 协议",
         "onebot": "OneBot 11",
         "milky": "Milky",
-        "emailNotification": "邮件通知"
+        "emailNotification": "邮件通知",
+        "tools": "Harness AI 工具"
       }
     },
     "webui": "./lib/client/index.js"
