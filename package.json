@@ -15,7 +15,8 @@
   "files": [
     "lib",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "assets"
   ],
   "author": "LuckyLilliaDev",
   "license": "GPL-2.0",
@@ -85,7 +86,7 @@
     "title": "邮件通知",
     "description": "监控 NTQQ 账号掉线，以及 OneBot 11、Milky 连接断开，通过 SMTP 发邮件提醒。支持登录前测试邮件。",
     "category": "tool",
-    "icon": "mail",
+    "icon": "assets/icon.svg",
     "service": {
       "implements": [
         "emailNotification"
