@@ -1,6 +1,6 @@
 {
   "name": "@luckylillia-dev/plugin-ntqq-offline-email",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "description": "监控 NTQQ 账号掉线及 OneBot 11、Milky 连接断开，通过 SMTP 发送邮件通知",
   "main": "./lib/index.js",
@@ -16,7 +16,8 @@
     "lib",
     "README.md",
     "LICENSE",
-    "assets"
+    "assets",
+    "CHANGELOG.md"
   ],
   "author": "linyuchen",
   "license": "GPL-2.0",
